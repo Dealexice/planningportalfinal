@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning Portal - Welcome</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #000000;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .features li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .cta {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .cta:hover {
+            background: #5568d3;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Planning Portal</h1>
+        <p class="subtitle">High-integrity digital submission platform for architects</p>
+        
+        <div class="info">
+            <strong>Note:</strong> This is a static HTML page. For the full application, 
+            please navigate to the Next.js frontend at <code>http://localhost:3000</code>
+        </div>
+        
+        <h2>Features</h2>
+        <ul class="features">
+            <li>Interactive OS map with constraint overlays</li>
+            <li>Automated site assessment with iBex integration</li>
+            <li>Environmental constraint detection (Flood Risk, Conservation Areas, Green Belt)</li>
+            <li>Planning application form wizard</li>
+            <li>Document management system</li>
+            <li>Fee calculation and payment processing</li>
+        </ul>
+        
+        <h2>Getting Started</h2>
+        <ol style="margin-left: 20px; line-height: 2;">
+            <li>Install dependencies: <code>npm install</code> (in both frontend and backend directories)</li>
+            <li>Set up your <code>.env</code> file with API keys</li>
+            <li>Run the backend: <code>cd backend && npm run dev</code></li>
+            <li>Run the frontend: <code>cd frontend && npm run dev</code></li>
+            <li>Open <code>http://localhost:3000</code> in your browser</li>
+        </ol>
+        
+        <a href="http://localhost:3000" class="cta">Launch Application</a>
+    </div>
+</body>
+</html>

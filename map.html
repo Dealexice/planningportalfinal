@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning Portal — Interactive Map</title>
+    <meta name="description"
+        content="Interactive planning map with OS Vector Tiles, OS Features API, and IBex planning data.">
+
+    <!-- Mapbox GL JS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="map.css">
+</head>
+
+<body>
+    <!-- Full-screen map container -->
+    <div id="map"></div>
+
+    <!-- Layer toggle control (bottom-left) -->
+    <div class="layer-control" id="layer-control">
+        <h3 class="layer-control__title">
+            <span class="layer-control__icon">🗂️</span>
+            Data Layers
+        </h3>
+        <label class="layer-toggle" id="toggle-green-belt">
+            <input type="checkbox" data-layer="green-belt">
+            <span class="layer-toggle__swatch"
+                style="background: rgba(34, 197, 94, 0.5); border-color: #22c55e;"></span>
+            <span class="layer-toggle__label">Green Belt</span>
+            <span class="layer-toggle__status" id="status-green-belt"></span>
+        </label>
+        <label class="layer-toggle" id="toggle-conservation-area">
+            <input type="checkbox" data-layer="conservation-area">
+            <span class="layer-toggle__swatch"
+                style="background: rgba(59, 130, 246, 0.5); border-color: #3b82f6;"></span>
+            <span class="layer-toggle__label">Conservation Area</span>
+            <span class="layer-toggle__status" id="status-conservation-area"></span>
+        </label>
+        <label class="layer-toggle" id="toggle-flood-risk">
+            <input type="checkbox" data-layer="flood-risk">
+            <span class="layer-toggle__swatch"
+                style="background: rgba(239, 68, 68, 0.5); border-color: #ef4444;"></span>
+            <span class="layer-toggle__label">Flood Risk Zone</span>
+            <span class="layer-toggle__status" id="status-flood-risk"></span>
+        </label>
+    </div>
+
+    <!-- Floating info panel overlay -->
+    <div class="info-panel" id="panel">
+        <div class="info-panel__header">
+            <h2 class="info-panel__title">
+                <span class="info-panel__icon">📍</span>
+                Site Intelligence
+            </h2>
+            <button class="info-panel__close" id="panel-close" aria-label="Close panel">&times;</button>
+        </div>
+
+        <!-- Placeholder state -->
+        <div class="info-panel__placeholder" id="panel-placeholder">
+            <div class="info-panel__placeholder-icon">🗺️</div>
+            <p>Click anywhere on the map to query site data.</p>
+            <p class="info-panel__hint">OS Features + IBex planning data will appear here.</p>
+        </div>
+
+        <!-- Loading state -->
+        <div class="info-panel__loading hidden" id="panel-loading">
+            <div class="spinner"></div>
+            <p>Querying spatial data...</p>
+        </div>
+
+        <!-- OS Features data section -->
+        <div class="info-panel__section hidden" id="os-features-section">
+            <h3 class="info-panel__section-title">
+                <span class="info-panel__section-icon">🏗️</span>
+                OS Topographic Data
+            </h3>
+            <div class="info-panel__grid" id="os-features-data">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Coordinates section -->
+        <div class="info-panel__section hidden" id="coords-section">
+            <h3 class="info-panel__section-title">
+                <span class="info-panel__section-icon">📐</span>
+                Coordinates
+            </h3>
+            <div class="info-panel__grid" id="coords-data">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Constraints / Data Layer section -->
+        <div class="info-panel__section hidden" id="constraints-section">
+            <h3 class="info-panel__section-title">
+                <span class="info-panel__section-icon">🛡️</span>
+                Planning Constraints
+            </h3>
+            <div id="constraints-data">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- IBex summary in panel -->
+        <div class="info-panel__section hidden" id="ibex-panel-section">
+            <h3 class="info-panel__section-title">
+                <span class="info-panel__section-icon">📋</span>
+                Planning Applications
+            </h3>
+            <div id="ibex-panel-data">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- IBex API Client -->
+    <script src="IBex/IbexProvider.js"></script>
+    <!-- Map logic -->
+    <script src="IBex/map.js"></script>
+</body>
+
+</html>

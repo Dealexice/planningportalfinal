@@ -1,0 +1,29 @@
+
+> planning-portal-frontend@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1303ms
+ ○ Compiling /applications/new ...
+ ✓ Compiled /applications/new in 3.3s (1291 modules)
+ GET /applications/new 200 in 3664ms
+ ○ Compiling /applications/[id] ...
+ ✓ Compiled /applications/[id] in 4.5s (1313 modules)
+ GET /applications/undefined 200 in 6476ms
+ ○ Compiling /applications ...
+ ✓ Compiled /applications in 779ms (1305 modules)
+ GET /applications 200 in 1544ms
+ ✓ Compiled in 1316ms (1314 modules)
+ ✓ Compiled in 421ms (1314 modules)
+ ✓ Compiled in 313ms (665 modules)
+ ✓ Compiled in 841ms (1317 modules)
+ ✓ Compiled in 584ms (666 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 630ms (1306 modules)
+ GET /_next/static/css/app/layout.css?v=1771762513827 404 in 813ms
+ ✓ Compiled in 276ms (668 modules)
+ GET /_next/static/css/app/layout.css?v=1771762518565 404 in 64ms
